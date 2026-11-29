@@ -154,6 +154,7 @@ struct AppConstants {
   struct Vision {
     static let usesLanguageCorrection: Bool = true
     static let topCandidates: Int = 1
+    static let recognitionLevel: VNRequestRecognitionLevel = .accurate
   }
   
   /*
