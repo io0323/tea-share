@@ -511,7 +511,7 @@ struct AddTeaView: View {
       }
       let recognized = observations
         .compactMap { $0.topCandidates(AppConstants.Vision.topCandidates).first?.string }
-        .joined(separator: " ")
+        .joined(separator: AppConstants.AddTeaUI.TextSeparators.space)
       Task { @MainActor in
         applySuggestedText(recognized)
         isAnalyzingImage = false
@@ -542,10 +542,10 @@ struct AddTeaView: View {
     }
 
     if name.trimmingCharacters(in: AppConstants.CharacterSets.whitespaceAndNewlines).isEmpty {
-      name = tokens.prefix(AppConstants.AddTeaUI.textSuggestionPrefixCount).joined(separator: " ")
+      name = tokens.prefix(AppConstants.AddTeaUI.textSuggestionPrefixCount).joined(separator: AppConstants.AddTeaUI.TextSeparators.space)
     }
     if brand.trimmingCharacters(in: AppConstants.CharacterSets.whitespaceAndNewlines).isEmpty {
-      brand = tokens.dropFirst(AppConstants.AddTeaUI.textSuggestionDropFirstCount).prefix(AppConstants.AddTeaUI.textSuggestionPrefixCount).joined(separator: " ")
+      brand = tokens.dropFirst(AppConstants.AddTeaUI.textSuggestionDropFirstCount).prefix(AppConstants.AddTeaUI.textSuggestionPrefixCount).joined(separator: AppConstants.AddTeaUI.TextSeparators.space)
       if brand.isEmpty {
         brand = AppConstants.UI.UIStrings.AddTea.Suggestions.unknownBrand
       }
@@ -569,7 +569,7 @@ struct AddTeaView: View {
    */
   private func saveTeaLeaf() {
     guard validationMessages.isEmpty else {
-      presentError(validationMessages.joined(separator: "\n"))
+      presentError(validationMessages.joined(separator: AppConstants.AddTeaUI.TextSeparators.newline))
       return
     }
     isSaving = true
