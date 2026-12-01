@@ -1,5 +1,6 @@
 import Foundation
 import SwiftUI
+import Vision
 
 /*
  アプリケーション全体で使用する定数を定義します。
@@ -154,6 +155,8 @@ struct AppConstants {
   struct Vision {
     static let usesLanguageCorrection: Bool = true
     static let topCandidates: Int = 1
+    static let recognitionLevel: VNRequestRecognitionLevel = .accurate
+    static let handlerOptions: [VNImageRequestHandler.Options: Any] = [:]
   }
   
   /*
