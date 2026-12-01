@@ -176,9 +176,10 @@ struct AppConstants {
     static let textSuggestionPrefixCount: Int = 2
     static let textSuggestionDropFirstCount: Int = 2
     
-    struct TextSeparators {
-      static let space: String = " "
-      static let newline: String = "\n"
+    struct ExpiryPresets {
+      static let oneMonth: String = "1か月"
+      static let threeMonths: String = "3か月"
+      static let sixMonths: String = "6か月"
     }
   }
   
