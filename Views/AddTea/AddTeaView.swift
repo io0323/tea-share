@@ -520,7 +520,7 @@ struct AddTeaView: View {
     request.recognitionLevel = AppConstants.Vision.recognitionLevel
     request.usesLanguageCorrection = AppConstants.Vision.usesLanguageCorrection
 
-    let handler = VNImageRequestHandler(cgImage: cgImage, options: [:])
+    let handler = VNImageRequestHandler(cgImage: cgImage, options: AppConstants.Vision.handlerOptions)
     do {
       try handler.perform([request])
     } catch {
