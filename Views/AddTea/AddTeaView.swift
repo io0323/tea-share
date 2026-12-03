@@ -11,7 +11,7 @@ struct AddTeaView: View {
   @Environment(\.dismiss) private var dismiss
   @Environment(\.modelContext) private var modelContext
 
-  @AppStorage("addtea_draft") private var draftData: Data = AppConstants.Defaults.State.emptyData
+  @AppStorage(AppConstants.Storage.addTeaDraftKey) private var draftData: Data = AppConstants.Defaults.State.emptyData
   @AppStorage(AppConstants.Storage.currentUserIdKey)
   private var currentUserId = AppConstants.Defaults.State.emptyString
   
