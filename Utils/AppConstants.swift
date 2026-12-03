@@ -105,6 +105,14 @@ struct AppConstants {
     static let writeOptions: Data.WritingOptions = .atomic
     static let createIntermediateDirectories: Bool = true
     static let isDirectory: Bool = true
+    static let fileManager: FileManager = .default
+    static let fallbackDirectory: URL = URL(fileURLWithPath: NSTemporaryDirectory())
+    static let includingPropertiesForKeys: [URLResourceKey]? = nil
+    
+    struct FileManagerSettings {
+      static let searchPathDirectory: FileManager.SearchPathDirectory = .documentDirectory
+      static let searchPathDomainMask: FileManager.SearchPathDomainMask = .userDomainMask
+    }
     
     struct Errors {
       static let deleteFailed: String = "画像の削除に失敗しました。時間をおいて再度お試しください。"
