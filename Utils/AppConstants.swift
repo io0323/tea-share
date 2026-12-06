@@ -1,5 +1,6 @@
 import Foundation
 import SwiftUI
+import Vision
 
 /*
  アプリケーション全体で使用する定数を定義します。
