@@ -379,6 +379,7 @@ struct AppConstants {
       
       struct CalendarComponents {
         static let month: Calendar.Component = .month
+        static let day: Calendar.Component = .day
       }
       
       struct TextFieldAxis {
