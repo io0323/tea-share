@@ -164,6 +164,7 @@ struct AppConstants {
     static let usesLanguageCorrection: Bool = true
     static let topCandidates: Int = 1
     static let recognitionLevel: VNRequestRecognitionLevel = .accurate
+    static let handlerOptions: [VNImageRequestHandler.Options: Any] = [:]
   }
   
   /*
