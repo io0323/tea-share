@@ -204,6 +204,13 @@ struct AppConstants {
     static let sampleTradeRequesterIndex: Int = 0
     static let sampleTradeOwnerIndex: Int = 2
     static let coordinateRange: ClosedRange<Double> = -0.05...0.05
+    
+    struct Categories {
+      static let greenTea: TeaCategory = .greenTea
+      static let blackTea: TeaCategory = .blackTea
+      static let oolongTea: TeaCategory = .oolongTea
+      static let herbalTea: TeaCategory = .herbalTea
+    }
   }
   
   /*
