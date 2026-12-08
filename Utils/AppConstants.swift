@@ -30,6 +30,7 @@ struct AppConstants {
    */
   struct Storage {
     static let currentUserIdKey: String = "current_user_id"
+    static let addTeaDraftKey: String = "addtea_draft"
   }
 
   /*
