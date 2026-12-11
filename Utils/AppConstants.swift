@@ -205,6 +205,22 @@ struct AppConstants {
     static let sampleTradeRequesterIndex: Int = 0
     static let sampleTradeOwnerIndex: Int = 2
     static let coordinateRange: ClosedRange<Double> = -0.05...0.05
+    
+    struct Categories {
+      static let greenTea: TeaCategory = .greenTea
+      static let blackTea: TeaCategory = .blackTea
+      static let oolongTea: TeaCategory = .oolongTea
+      static let herbalTea: TeaCategory = .herbalTea
+    }
+    
+    struct Users {
+      static let username1: String = "tea_lily"
+      static let location1: String = "渋谷区"
+      static let username2: String = "matcha_haru"
+      static let location2: String = "墨田区"
+      static let username3: String = "oolong_sora"
+      static let location3: String = "港区"
+    }
   }
   
   /*
