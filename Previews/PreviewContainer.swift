@@ -45,7 +45,7 @@ enum PreviewContainer {
       TeaLeaf(
         name: "八女煎茶",
         brand: "茶寮みどり",
-        category: .greenTea,
+        category: AppConstants.PreviewUI.Categories.greenTea,
         remainingGrams: AppConstants.PreviewUI.sampleTeaRemainingGrams[0],
         expiryDate: calendar.date(byAdding: AppConstants.UI.Layout.CalendarComponents.month, value: AppConstants.PreviewUI.sampleTeaExpiryMonths[0], to: now)
           ?? now,
@@ -58,7 +58,7 @@ enum PreviewContainer {
       TeaLeaf(
         name: "アッサムCTC",
         brand: "Tea Market",
-        category: .blackTea,
+        category: AppConstants.PreviewUI.Categories.blackTea,
         remainingGrams: AppConstants.PreviewUI.sampleTeaRemainingGrams[1],
         expiryDate: calendar.date(byAdding: AppConstants.UI.Layout.CalendarComponents.month, value: AppConstants.PreviewUI.sampleTeaExpiryMonths[1], to: now)
           ?? now,
@@ -71,7 +71,7 @@ enum PreviewContainer {
       TeaLeaf(
         name: "凍頂烏龍",
         brand: "山霧茶舗",
-        category: .oolongTea,
+        category: AppConstants.PreviewUI.Categories.oolongTea,
         remainingGrams: AppConstants.PreviewUI.sampleTeaRemainingGrams[2],
         expiryDate: calendar.date(byAdding: AppConstants.UI.Layout.CalendarComponents.month, value: AppConstants.PreviewUI.sampleTeaExpiryMonths[2], to: now)
           ?? now,
@@ -84,7 +84,7 @@ enum PreviewContainer {
       TeaLeaf(
         name: "カモミールブレンド",
         brand: "Leaf Garden",
-        category: .herbalTea,
+        category: AppConstants.PreviewUI.Categories.herbalTea,
         remainingGrams: AppConstants.PreviewUI.sampleTeaRemainingGrams[3],
         expiryDate: calendar.date(byAdding: AppConstants.UI.Layout.CalendarComponents.month, value: AppConstants.PreviewUI.sampleTeaExpiryMonths[3], to: now)
           ?? now,
