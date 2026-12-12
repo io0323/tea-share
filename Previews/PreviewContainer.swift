@@ -43,52 +43,52 @@ enum PreviewContainer {
 
     return [
       TeaLeaf(
-        name: "八女煎茶",
-        brand: "茶寮みどり",
-        category: .greenTea,
+        name: AppConstants.PreviewUI.TeaData.Tea1.name,
+        brand: AppConstants.PreviewUI.TeaData.Tea1.brand,
+        category: AppConstants.PreviewUI.Categories.greenTea,
         remainingGrams: AppConstants.PreviewUI.sampleTeaRemainingGrams[0],
         expiryDate: calendar.date(byAdding: AppConstants.UI.Layout.CalendarComponents.month, value: AppConstants.PreviewUI.sampleTeaExpiryMonths[0], to: now)
           ?? now,
-        description: "旨味が濃く、食後にも合う煎茶です。",
+        description: AppConstants.PreviewUI.TeaData.Tea1.description,
         latitude: c1.latitude,
         longitude: c1.longitude,
         tradeStatus: .available,
         owner: owners[0]
       ),
       TeaLeaf(
-        name: "アッサムCTC",
-        brand: "Tea Market",
-        category: .blackTea,
+        name: AppConstants.PreviewUI.TeaData.Tea2.name,
+        brand: AppConstants.PreviewUI.TeaData.Tea2.brand,
+        category: AppConstants.PreviewUI.Categories.blackTea,
         remainingGrams: AppConstants.PreviewUI.sampleTeaRemainingGrams[1],
         expiryDate: calendar.date(byAdding: AppConstants.UI.Layout.CalendarComponents.month, value: AppConstants.PreviewUI.sampleTeaExpiryMonths[1], to: now)
           ?? now,
-        description: "ミルクティー向けのしっかりした味わい。",
+        description: AppConstants.PreviewUI.TeaData.Tea2.description,
         latitude: c2.latitude,
         longitude: c2.longitude,
         tradeStatus: .available,
         owner: owners[1]
       ),
       TeaLeaf(
-        name: "凍頂烏龍",
-        brand: "山霧茶舗",
-        category: .oolongTea,
+        name: AppConstants.PreviewUI.TeaData.Tea3.name,
+        brand: AppConstants.PreviewUI.TeaData.Tea3.brand,
+        category: AppConstants.PreviewUI.Categories.oolongTea,
         remainingGrams: AppConstants.PreviewUI.sampleTeaRemainingGrams[2],
         expiryDate: calendar.date(byAdding: AppConstants.UI.Layout.CalendarComponents.month, value: AppConstants.PreviewUI.sampleTeaExpiryMonths[2], to: now)
           ?? now,
-        description: "華やかな香りと軽い甘みの烏龍茶です。",
+        description: AppConstants.PreviewUI.TeaData.Tea3.description,
         latitude: c3.latitude,
         longitude: c3.longitude,
         tradeStatus: .pending,
         owner: owners[2]
       ),
       TeaLeaf(
-        name: "カモミールブレンド",
-        brand: "Leaf Garden",
-        category: .herbalTea,
+        name: AppConstants.PreviewUI.TeaData.Tea4.name,
+        brand: AppConstants.PreviewUI.TeaData.Tea4.brand,
+        category: AppConstants.PreviewUI.Categories.herbalTea,
         remainingGrams: AppConstants.PreviewUI.sampleTeaRemainingGrams[3],
         expiryDate: calendar.date(byAdding: AppConstants.UI.Layout.CalendarComponents.month, value: AppConstants.PreviewUI.sampleTeaExpiryMonths[3], to: now)
           ?? now,
-        description: "就寝前におすすめの穏やかな味わい。",
+        description: AppConstants.PreviewUI.TeaData.Tea4.description,
         latitude: c4.latitude,
         longitude: c4.longitude,
         tradeStatus: .available,
@@ -102,9 +102,9 @@ enum PreviewContainer {
    */
   static var sampleUsers: [User] {
     [
-      User(username: "tea_lily", location: "渋谷区"),
-      User(username: "matcha_haru", location: "墨田区"),
-      User(username: "oolong_sora", location: "港区")
+      User(username: AppConstants.PreviewUI.Users.username1, location: AppConstants.PreviewUI.Users.location1),
+      User(username: AppConstants.PreviewUI.Users.username2, location: AppConstants.PreviewUI.Users.location2),
+      User(username: AppConstants.PreviewUI.Users.username3, location: AppConstants.PreviewUI.Users.location3)
     ]
   }
 
