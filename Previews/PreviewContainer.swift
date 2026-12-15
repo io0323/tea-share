@@ -102,9 +102,9 @@ enum PreviewContainer {
    */
   static var sampleUsers: [User] {
     [
-      User(username: "tea_lily", location: "渋谷区"),
-      User(username: "matcha_haru", location: "墨田区"),
-      User(username: "oolong_sora", location: "港区")
+      User(username: AppConstants.PreviewUI.Users.username1, location: AppConstants.PreviewUI.Users.location1),
+      User(username: AppConstants.PreviewUI.Users.username2, location: AppConstants.PreviewUI.Users.location2),
+      User(username: AppConstants.PreviewUI.Users.username3, location: AppConstants.PreviewUI.Users.location3)
     ]
   }
 
