@@ -234,7 +234,7 @@ struct TeaTimelineView: View {
         AppConstants.UI.UIStrings.Timeline.Search.placeholder,
         text: $searchText
       )
-        .textInputAutocapitalization(.never)
+        .textInputAutocapitalization(AppConstants.UI.Layout.TextFieldSettings.textInputAutocapitalization)
         .autocorrectionDisabled(AppConstants.UI.Layout.TextFieldSettings.autocorrectionDisabled)
         .accessibilityLabel(AppConstants.UI.Accessibility.Labels.search)
         .accessibilityHint(AppConstants.UI.Accessibility.Hints.search)
