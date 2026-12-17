@@ -396,6 +396,7 @@ struct AppConstants {
       
       struct TextFieldSettings {
         static let autocorrectionDisabled: Bool = true
+        static let textInputAutocapitalization: TextInputAutocapitalization = .never
       }
       
       struct ScrollViewSettings {
