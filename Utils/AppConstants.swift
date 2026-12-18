@@ -1034,6 +1034,7 @@ struct AppConstants {
         static let isShowingResetAlert: Bool = false
         static let hasLoadedDraft: Bool = false
         static let isEditing: Bool = false
+        static let defaultIndex: Int = 0
       }
       
       struct ButtonState {
