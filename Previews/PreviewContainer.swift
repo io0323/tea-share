@@ -49,7 +49,7 @@ enum PreviewContainer {
         remainingGrams: AppConstants.PreviewUI.sampleTeaRemainingGrams[0],
         expiryDate: calendar.date(byAdding: AppConstants.UI.Layout.CalendarComponents.month, value: AppConstants.PreviewUI.sampleTeaExpiryMonths[0], to: now)
           ?? now,
-        description: "旨味が濃く、食後にも合う煎茶です。",
+        description: AppConstants.PreviewUI.TeaData.Tea1.description,
         latitude: c1.latitude,
         longitude: c1.longitude,
         tradeStatus: .available,
@@ -62,7 +62,7 @@ enum PreviewContainer {
         remainingGrams: AppConstants.PreviewUI.sampleTeaRemainingGrams[1],
         expiryDate: calendar.date(byAdding: AppConstants.UI.Layout.CalendarComponents.month, value: AppConstants.PreviewUI.sampleTeaExpiryMonths[1], to: now)
           ?? now,
-        description: "ミルクティー向けのしっかりした味わい。",
+        description: AppConstants.PreviewUI.TeaData.Tea2.description,
         latitude: c2.latitude,
         longitude: c2.longitude,
         tradeStatus: .available,
@@ -75,7 +75,7 @@ enum PreviewContainer {
         remainingGrams: AppConstants.PreviewUI.sampleTeaRemainingGrams[2],
         expiryDate: calendar.date(byAdding: AppConstants.UI.Layout.CalendarComponents.month, value: AppConstants.PreviewUI.sampleTeaExpiryMonths[2], to: now)
           ?? now,
-        description: "華やかな香りと軽い甘みの烏龍茶です。",
+        description: AppConstants.PreviewUI.TeaData.Tea3.description,
         latitude: c3.latitude,
         longitude: c3.longitude,
         tradeStatus: .pending,
@@ -88,7 +88,7 @@ enum PreviewContainer {
         remainingGrams: AppConstants.PreviewUI.sampleTeaRemainingGrams[3],
         expiryDate: calendar.date(byAdding: AppConstants.UI.Layout.CalendarComponents.month, value: AppConstants.PreviewUI.sampleTeaExpiryMonths[3], to: now)
           ?? now,
-        description: "就寝前におすすめの穏やかな味わい。",
+        description: AppConstants.PreviewUI.TeaData.Tea4.description,
         latitude: c4.latitude,
         longitude: c4.longitude,
         tradeStatus: .available,
