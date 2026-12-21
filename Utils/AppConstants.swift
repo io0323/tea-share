@@ -405,6 +405,7 @@ struct AppConstants {
       
       struct GridItemSettings {
         static let flexibleWithGridSpacing: GridItem = GridItem(.flexible(), spacing: AppConstants.UI.Layout.Spacing.grid)
+        static let twoColumnGrid: [GridItem] = [flexibleWithGridSpacing, flexibleWithGridSpacing]
       }
       
       struct ComparisonResult {
