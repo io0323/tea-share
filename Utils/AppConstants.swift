@@ -212,38 +212,6 @@ struct AppConstants {
       static let oolongTea: TeaCategory = .oolongTea
       static let herbalTea: TeaCategory = .herbalTea
     }
-    
-    struct Users {
-      static let username1: String = "tea_lily"
-      static let location1: String = "渋谷区"
-      static let username2: String = "matcha_haru"
-      static let location2: String = "墨田区"
-      static let username3: String = "oolong_sora"
-      static let location3: String = "港区"
-    }
-    
-    struct TeaData {
-      struct Tea1 {
-        static let name: String = "八女煎茶"
-        static let brand: String = "茶寮みどり"
-        static let description: String = "旨味が濃く、食後にも合う煎茶です。"
-      }
-      struct Tea2 {
-        static let name: String = "アッサムCTC"
-        static let brand: String = "Tea Market"
-        static let description: String = "ミルクティー向けのしっかりした味わい。"
-      }
-      struct Tea3 {
-        static let name: String = "凍頂烏龍"
-        static let brand: String = "山霧茶舗"
-        static let description: String = "華やかな香りと軽い甘みの烏龍茶です。"
-      }
-      struct Tea4 {
-        static let name: String = "カモミールブレンド"
-        static let brand: String = "Leaf Garden"
-        static let description: String = "就寝前におすすめの穏やかな味わい。"
-      }
-    }
   }
   
   /*
@@ -428,6 +396,7 @@ struct AppConstants {
       
       struct TextFieldSettings {
         static let autocorrectionDisabled: Bool = true
+        static let textInputAutocapitalization: TextInputAutocapitalization = .never
       }
       
       struct ScrollViewSettings {
