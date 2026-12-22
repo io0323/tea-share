@@ -21,11 +21,11 @@ enum PreviewContainer {
         configurations: [configuration]
       )
       insertSampleDataIfNeeded(context: container.mainContext)
-      Self.logger.info("PreviewContainer initialized successfully with sample data")
+      Self.logger.info(AppConstants.PreviewUI.LogMessages.initializedSuccessfully)
       return container
     } catch {
-      Self.logger.error("PreviewContainer initialization failed: \(error.localizedDescription)")
-      fatalError("PreviewContainer initialization failed: \(error.localizedDescription)")
+      Self.logger.error("\(AppConstants.PreviewUI.LogMessages.initializationFailed): \(error.localizedDescription)")
+      fatalError("\(AppConstants.PreviewUI.LogMessages.initializationFailed): \(error.localizedDescription)")
     }
   }()
 
@@ -117,16 +117,16 @@ enum PreviewContainer {
     do {
       currentCount = try context.fetchCount(descriptor)
     } catch {
-      Self.logger.error("Failed to fetch tea leaf count: \(error.localizedDescription)")
+      Self.logger.error("\(AppConstants.PreviewUI.LogMessages.failedToFetchCount): \(error.localizedDescription)")
       currentCount = 0
     }
     
     guard currentCount == 0 else {
-      Self.logger.debug("Sample data already exists (\(currentCount) tea leaves)")
+      Self.logger.debug("\(AppConstants.PreviewUI.LogMessages.sampleDataAlreadyExists) (\(currentCount) tea leaves)")
       return
     }
 
-    Self.logger.info("Inserting sample data into preview container")
+    Self.logger.info(AppConstants.PreviewUI.LogMessages.insertingSampleData)
     let owners = sampleUsers
     owners.forEach { context.insert($0) }
 
@@ -146,7 +146,7 @@ enum PreviewContainer {
       )
       context.insert(trade)
     }
-    Self.logger.info("Sample data insertion completed")
+    Self.logger.info(AppConstants.PreviewUI.LogMessages.sampleDataInsertionCompleted)
   }
 
   /*
