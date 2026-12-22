@@ -136,9 +136,9 @@ struct TeaTimelineView: View {
   private var tradeStatusCounts: [TradeStatus: Int] {
     let grouped = Dictionary(grouping: teaLeaves, by: \.tradeStatus)
     return [
-      .available: grouped[.available]?.count ?? 0,
-      .pending: grouped[.pending]?.count ?? 0,
-      .completed: grouped[.completed]?.count ?? 0
+      .available: grouped[.available]?.count ?? AppConstants.Defaults.UI.defaultCount,
+      .pending: grouped[.pending]?.count ?? AppConstants.Defaults.UI.defaultCount,
+      .completed: grouped[.completed]?.count ?? AppConstants.Defaults.UI.defaultCount
     ]
   }
 
@@ -355,19 +355,19 @@ struct TeaTimelineView: View {
       HStack(spacing: AppConstants.UI.Layout.Spacing.section) {
         statusSummaryCard(
           title: TradeStatus.available.rawValue,
-          count: tradeStatusCounts[.available] ?? 0,
+          count: tradeStatusCounts[.available] ?? AppConstants.Defaults.UI.defaultCount,
           icon: AppConstants.UI.UIStrings.Content.leafFill,
           tint: AppConstants.UI.BasicColor.green
         )
         statusSummaryCard(
           title: TradeStatus.pending.rawValue,
-          count: tradeStatusCounts[.pending] ?? 0,
+          count: tradeStatusCounts[.pending] ?? AppConstants.Defaults.UI.defaultCount,
           icon: AppConstants.UI.UIStrings.Content.bubbleLeftAndBubbleRightFill,
           tint: AppConstants.UI.BasicColor.orange
         )
         statusSummaryCard(
           title: TradeStatus.completed.rawValue,
-          count: tradeStatusCounts[.completed] ?? 0,
+          count: tradeStatusCounts[.completed] ?? AppConstants.Defaults.UI.defaultCount,
           icon: AppConstants.UI.UIStrings.Content.checkmarkSealFill,
           tint: AppConstants.UI.BasicColor.gray
         )
