@@ -21,11 +21,11 @@ enum PreviewContainer {
         configurations: [configuration]
       )
       insertSampleDataIfNeeded(context: container.mainContext)
-      Self.logger.info("PreviewContainer initialized successfully with sample data")
+      Self.logger.info(AppConstants.PreviewUI.LogMessages.initializedSuccessfully)
       return container
     } catch {
-      Self.logger.error("PreviewContainer initialization failed: \(error.localizedDescription)")
-      fatalError("PreviewContainer initialization failed: \(error.localizedDescription)")
+      Self.logger.error("\(AppConstants.PreviewUI.LogMessages.initializationFailed): \(error.localizedDescription)")
+      fatalError("\(AppConstants.PreviewUI.LogMessages.initializationFailed): \(error.localizedDescription)")
     }
   }()
 
@@ -43,8 +43,8 @@ enum PreviewContainer {
 
     return [
       TeaLeaf(
-        name: "八女煎茶",
-        brand: "茶寮みどり",
+        name: AppConstants.PreviewUI.TeaData.Tea1.name,
+        brand: AppConstants.PreviewUI.TeaData.Tea1.brand,
         category: AppConstants.PreviewUI.Categories.greenTea,
         remainingGrams: AppConstants.PreviewUI.sampleTeaRemainingGrams[0],
         expiryDate: calendar.date(byAdding: AppConstants.UI.Layout.CalendarComponents.month, value: AppConstants.PreviewUI.sampleTeaExpiryMonths[0], to: now)
@@ -56,8 +56,8 @@ enum PreviewContainer {
         owner: owners[0]
       ),
       TeaLeaf(
-        name: "アッサムCTC",
-        brand: "Tea Market",
+        name: AppConstants.PreviewUI.TeaData.Tea2.name,
+        brand: AppConstants.PreviewUI.TeaData.Tea2.brand,
         category: AppConstants.PreviewUI.Categories.blackTea,
         remainingGrams: AppConstants.PreviewUI.sampleTeaRemainingGrams[1],
         expiryDate: calendar.date(byAdding: AppConstants.UI.Layout.CalendarComponents.month, value: AppConstants.PreviewUI.sampleTeaExpiryMonths[1], to: now)
@@ -69,8 +69,8 @@ enum PreviewContainer {
         owner: owners[1]
       ),
       TeaLeaf(
-        name: "凍頂烏龍",
-        brand: "山霧茶舗",
+        name: AppConstants.PreviewUI.TeaData.Tea3.name,
+        brand: AppConstants.PreviewUI.TeaData.Tea3.brand,
         category: AppConstants.PreviewUI.Categories.oolongTea,
         remainingGrams: AppConstants.PreviewUI.sampleTeaRemainingGrams[2],
         expiryDate: calendar.date(byAdding: AppConstants.UI.Layout.CalendarComponents.month, value: AppConstants.PreviewUI.sampleTeaExpiryMonths[2], to: now)
@@ -82,8 +82,8 @@ enum PreviewContainer {
         owner: owners[2]
       ),
       TeaLeaf(
-        name: "カモミールブレンド",
-        brand: "Leaf Garden",
+        name: AppConstants.PreviewUI.TeaData.Tea4.name,
+        brand: AppConstants.PreviewUI.TeaData.Tea4.brand,
         category: AppConstants.PreviewUI.Categories.herbalTea,
         remainingGrams: AppConstants.PreviewUI.sampleTeaRemainingGrams[3],
         expiryDate: calendar.date(byAdding: AppConstants.UI.Layout.CalendarComponents.month, value: AppConstants.PreviewUI.sampleTeaExpiryMonths[3], to: now)
@@ -117,16 +117,16 @@ enum PreviewContainer {
     do {
       currentCount = try context.fetchCount(descriptor)
     } catch {
-      Self.logger.error("Failed to fetch tea leaf count: \(error.localizedDescription)")
+      Self.logger.error("\(AppConstants.PreviewUI.LogMessages.failedToFetchCount): \(error.localizedDescription)")
       currentCount = 0
     }
     
     guard currentCount == 0 else {
-      Self.logger.debug("Sample data already exists (\(currentCount) tea leaves)")
+      Self.logger.debug("\(AppConstants.PreviewUI.LogMessages.sampleDataAlreadyExists) (\(currentCount) tea leaves)")
       return
     }
 
-    Self.logger.info("Inserting sample data into preview container")
+    Self.logger.info(AppConstants.PreviewUI.LogMessages.insertingSampleData)
     let owners = sampleUsers
     owners.forEach { context.insert($0) }
 
@@ -146,7 +146,7 @@ enum PreviewContainer {
       )
       context.insert(trade)
     }
-    Self.logger.info("Sample data insertion completed")
+    Self.logger.info(AppConstants.PreviewUI.LogMessages.sampleDataInsertionCompleted)
   }
 
   /*
