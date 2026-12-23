@@ -158,7 +158,7 @@ struct AddTeaView: View {
     var monthOffset: Int {
       switch self {
       case .oneMonth:
-        return AppConstants.AddTeaUI.expiryPresetMonths[0]
+        return AppConstants.AddTeaUI.expiryPresetMonths[AppConstants.Defaults.UI.defaultIndex]
       case .threeMonths:
         return AppConstants.AddTeaUI.expiryPresetMonths[1]
       case .sixMonths:
