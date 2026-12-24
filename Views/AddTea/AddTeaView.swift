@@ -160,9 +160,9 @@ struct AddTeaView: View {
       case .oneMonth:
         return AppConstants.AddTeaUI.expiryPresetMonths[AppConstants.Defaults.UI.defaultIndex]
       case .threeMonths:
-        return AppConstants.AddTeaUI.expiryPresetMonths[1]
+        return AppConstants.AddTeaUI.expiryPresetMonths[AppConstants.Defaults.UI.secondIndex]
       case .sixMonths:
-        return AppConstants.AddTeaUI.expiryPresetMonths[2]
+        return AppConstants.AddTeaUI.expiryPresetMonths[AppConstants.Defaults.UI.thirdIndex]
       }
     }
   }
