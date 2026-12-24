@@ -21,11 +21,11 @@ enum PreviewContainer {
         configurations: [configuration]
       )
       insertSampleDataIfNeeded(context: container.mainContext)
-      Self.logger.info("PreviewContainer initialized successfully with sample data")
+      Self.logger.info(AppConstants.PreviewUI.LogMessages.initializedSuccessfully)
       return container
     } catch {
-      Self.logger.error("PreviewContainer initialization failed: \(error.localizedDescription)")
-      fatalError("PreviewContainer initialization failed: \(error.localizedDescription)")
+      Self.logger.error("\(AppConstants.PreviewUI.LogMessages.initializationFailed): \(error.localizedDescription)")
+      fatalError("\(AppConstants.PreviewUI.LogMessages.initializationFailed): \(error.localizedDescription)")
     }
   }()
 
@@ -49,7 +49,7 @@ enum PreviewContainer {
         remainingGrams: AppConstants.PreviewUI.sampleTeaRemainingGrams[0],
         expiryDate: calendar.date(byAdding: AppConstants.UI.Layout.CalendarComponents.month, value: AppConstants.PreviewUI.sampleTeaExpiryMonths[0], to: now)
           ?? now,
-        description: "旨味が濃く、食後にも合う煎茶です。",
+        description: AppConstants.PreviewUI.TeaData.Tea1.description,
         latitude: c1.latitude,
         longitude: c1.longitude,
         tradeStatus: .available,
@@ -62,7 +62,7 @@ enum PreviewContainer {
         remainingGrams: AppConstants.PreviewUI.sampleTeaRemainingGrams[1],
         expiryDate: calendar.date(byAdding: AppConstants.UI.Layout.CalendarComponents.month, value: AppConstants.PreviewUI.sampleTeaExpiryMonths[1], to: now)
           ?? now,
-        description: "ミルクティー向けのしっかりした味わい。",
+        description: AppConstants.PreviewUI.TeaData.Tea2.description,
         latitude: c2.latitude,
         longitude: c2.longitude,
         tradeStatus: .available,
@@ -75,7 +75,7 @@ enum PreviewContainer {
         remainingGrams: AppConstants.PreviewUI.sampleTeaRemainingGrams[2],
         expiryDate: calendar.date(byAdding: AppConstants.UI.Layout.CalendarComponents.month, value: AppConstants.PreviewUI.sampleTeaExpiryMonths[2], to: now)
           ?? now,
-        description: "華やかな香りと軽い甘みの烏龍茶です。",
+        description: AppConstants.PreviewUI.TeaData.Tea3.description,
         latitude: c3.latitude,
         longitude: c3.longitude,
         tradeStatus: .pending,
@@ -88,7 +88,7 @@ enum PreviewContainer {
         remainingGrams: AppConstants.PreviewUI.sampleTeaRemainingGrams[3],
         expiryDate: calendar.date(byAdding: AppConstants.UI.Layout.CalendarComponents.month, value: AppConstants.PreviewUI.sampleTeaExpiryMonths[3], to: now)
           ?? now,
-        description: "就寝前におすすめの穏やかな味わい。",
+        description: AppConstants.PreviewUI.TeaData.Tea4.description,
         latitude: c4.latitude,
         longitude: c4.longitude,
         tradeStatus: .available,
@@ -117,16 +117,16 @@ enum PreviewContainer {
     do {
       currentCount = try context.fetchCount(descriptor)
     } catch {
-      Self.logger.error("Failed to fetch tea leaf count: \(error.localizedDescription)")
+      Self.logger.error("\(AppConstants.PreviewUI.LogMessages.failedToFetchCount): \(error.localizedDescription)")
       currentCount = 0
     }
     
     guard currentCount == 0 else {
-      Self.logger.debug("Sample data already exists (\(currentCount) tea leaves)")
+      Self.logger.debug("\(AppConstants.PreviewUI.LogMessages.sampleDataAlreadyExists) (\(currentCount) tea leaves)")
       return
     }
 
-    Self.logger.info("Inserting sample data into preview container")
+    Self.logger.info(AppConstants.PreviewUI.LogMessages.insertingSampleData)
     let owners = sampleUsers
     owners.forEach { context.insert($0) }
 
@@ -146,7 +146,7 @@ enum PreviewContainer {
       )
       context.insert(trade)
     }
-    Self.logger.info("Sample data insertion completed")
+    Self.logger.info(AppConstants.PreviewUI.LogMessages.sampleDataInsertionCompleted)
   }
 
   /*

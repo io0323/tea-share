@@ -1035,8 +1035,6 @@ struct AppConstants {
         static let hasLoadedDraft: Bool = false
         static let isEditing: Bool = false
         static let defaultIndex: Int = 0
-        static let secondIndex: Int = 1
-        static let thirdIndex: Int = 2
       }
       
       struct ButtonState {
