@@ -144,6 +144,13 @@ struct AppConstants {
     static let maxTeaNameLength: Int = 100
     static let maxEmailLength: Int = 254
   }
+  
+  /*
+   賞味期限の閾値を定義します。
+   */
+  struct ExpiryThresholds {
+    static let expiringSoonDays: Int = 7
+  }
 
   /*
    バリデーションエラーメッセージを定義します。
