@@ -16,10 +16,7 @@ struct TeaTimelineView: View {
   @State private var showExpiringOnly = AppConstants.Defaults.UI.showExpiringOnly
   @State private var isPresentingAddTea = AppConstants.Defaults.UI.isPresentingAddTea
 
-  private let columns = [
-    AppConstants.UI.Layout.GridItemSettings.flexibleWithGridSpacing,
-    AppConstants.UI.Layout.GridItemSettings.flexibleWithGridSpacing
-  ]
+  private let columns = AppConstants.UI.Layout.GridItemSettings.twoColumnGrid
 
   /*
    表示条件に合う茶葉一覧を返します。
