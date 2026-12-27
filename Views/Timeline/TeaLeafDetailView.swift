@@ -274,7 +274,7 @@ struct TeaLeafDetailView: View {
           .clipShape(AppConstants.UI.ClipShape.roundedRectangleExtraLarge)
           .shadow(color: AppConstants.UI.ShadowStyle.imageOpacity, radius: AppConstants.UI.Shadow.imageRadius, x: AppConstants.UI.Shadow.x, y: AppConstants.UI.Shadow.imageOffset)
       } else {
-        Self.logger.warning("Failed to load image for tea leaf: \(teaLeaf.name)")
+        Self.logger.warning("\(AppConstants.LogMessages.Warnings.failedToLoadImage): \(teaLeaf.name)")
         RoundedRectangle(cornerRadius: AppConstants.UI.CornerRadius.extraLarge)
           .fill(AppConstants.UI.FillColor.gray)
           .overlay {
@@ -464,14 +464,14 @@ struct TeaLeafDetailView: View {
     ) ?? users.first
     
     guard let currentUser else {
-      Self.logger.warning("Cannot submit trade request: current user not found")
+      Self.logger.warning("Cannot submit trade request: \(AppConstants.LogMessages.Warnings.currentUserNotFound)")
       tradeRequestMessage = AppConstants.UI.Alerts.Messages.userDataNotFound
       isShowingTradeRequestAlert = true
       return
     }
     
     guard let owner = teaLeaf.owner else {
-      Self.logger.warning("Cannot submit trade request: owner not found")
+      Self.logger.warning("Cannot submit trade request: \(AppConstants.LogMessages.Warnings.ownerNotFound)")
       tradeRequestMessage = AppConstants.UI.Alerts.Messages.ownerDataNotFound
       isShowingTradeRequestAlert = true
       return

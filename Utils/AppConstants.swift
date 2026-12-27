@@ -164,6 +164,23 @@ struct AppConstants {
     static let pastDate: String = "過去の日付は指定できません"
     static let invalidEmailFormat: String = "有効なメールアドレス形式を入力してください"
   }
+  
+  /*
+   ログメッセージを定義します。
+   */
+  struct LogMessages {
+    struct Warnings {
+      static let failedToLoadImage: String = "Failed to load image for tea leaf"
+      static let currentUserNotFound: String = "current user not found"
+      static let ownerNotFound: String = "owner not found"
+      static let cannotStartEditing: String = "Cannot start editing"
+      static let usernameValidationFailed: String = "Username validation failed"
+      static let locationValidationFailed: String = "Location validation failed"
+      static let cannotFetchUserTrades: String = "Cannot fetch user trades"
+      static let currentUserNotFoundEmptyListings: String = "Current user not found, returning empty listings"
+      static let unknown: String = "unknown"
+    }
+  }
 
   /*
    ビジョン関連の設定を定義します。

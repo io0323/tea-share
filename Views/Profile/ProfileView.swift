@@ -225,7 +225,7 @@ struct ProfileView: View {
       editedLocation = user.location
       Self.logger.debug("Loaded current profile data for editing")
     } else {
-      Self.logger.warning("Cannot start editing: current user not found")
+      Self.logger.warning("\(AppConstants.LogMessages.Warnings.cannotStartEditing): \(AppConstants.LogMessages.Warnings.currentUserNotFound)")
     }
     isEditing = true
   }
@@ -260,7 +260,7 @@ struct ProfileView: View {
       maxLength: AppConstants.ValidationLimits.maxUsernameLength
     )
  if !usernameValidation.isValid {
-      Self.logger.warning("Username validation failed: \(usernameValidation.message ?? "unknown")")
+      Self.logger.warning("\(AppConstants.LogMessages.Warnings.usernameValidationFailed): \(usernameValidation.message ?? AppConstants.LogMessages.Warnings.unknown)")
       saveErrorMessage = usernameValidation.message
       isShowingSaveError = true
       return
@@ -272,7 +272,7 @@ struct ProfileView: View {
       maxLength: trimmedLocation.isEmpty ? nil : AppConstants.ValidationLimits.maxLocationLength
     )
     if !locationValidation.isValid {
-      Self.logger.warning("Location validation failed: \(locationValidation.message ?? "unknown")")
+      Self.logger.warning("\(AppConstants.LogMessages.Warnings.locationValidationFailed): \(locationValidation.message ?? AppConstants.LogMessages.Warnings.unknown)")
       saveErrorMessage = locationValidation.message
       isShowingSaveError = true
       return

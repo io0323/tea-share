@@ -48,7 +48,7 @@ struct TradeRequestsView: View {
       modelContext: modelContext,
       storedUserId: currentUserId
     ) else {
-      Self.logger.warning("Cannot fetch user trades: current user not found")
+      Self.logger.warning("\(AppConstants.LogMessages.Warnings.cannotFetchUserTrades): \(AppConstants.LogMessages.Warnings.currentUserNotFound)")
       return []
     }
     
@@ -211,7 +211,7 @@ struct TradeRequestsView: View {
    取引リクエストを承認します。
    */
   private func approveTrade(_ trade: Trade) {
-    Self.logger.debug("Approving trade request for tea leaf: \(trade.teaLeaf?.name ?? "unknown")")
+    Self.logger.debug("Approving trade request for tea leaf: \(trade.teaLeaf?.name ?? AppConstants.LogMessages.Warnings.unknown)")
     trade.status = .completed
     trade.teaLeaf?.tradeStatus = .completed
     do {
@@ -228,7 +228,7 @@ struct TradeRequestsView: View {
    取引リクエストを拒否します。
    */
   private func rejectTrade(_ trade: Trade) {
-    Self.logger.debug("Rejecting trade request for tea leaf: \(trade.teaLeaf?.name ?? "unknown")")
+    Self.logger.debug("Rejecting trade request for tea leaf: \(trade.teaLeaf?.name ?? AppConstants.LogMessages.Warnings.unknown)")
     modelContext.delete(trade)
     do {
       try modelContext.save()
