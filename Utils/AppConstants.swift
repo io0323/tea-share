@@ -121,6 +121,28 @@ struct AppConstants {
       static let fileNotFound: String = "画像ファイルが見つかりません。"
       static let cleanupFailed: String = "未使用画像の削除に失敗しました。"
     }
+    
+    /*
+     画像ストレージのログメッセージを定義します。
+     */
+    struct LogMessages {
+      static let creatingDirectory: String = "Creating image storage directory at"
+      static let failedToEncodeImage: String = "Failed to encode image for tea leaf"
+      static let savedImage: String = "Successfully saved image for tea leaf"
+      static let fileNotFoundAtPath: String = "Image file not found at path"
+      static let loadedImageFromPath: String = "Successfully loaded image from path"
+      static let failedToCreateImage: String = "Failed to create UIImage from path"
+      static let deleteNonExistentAtPath: String = "Attempted to delete non-existent image at path"
+      static let deletedImageAtPath: String = "Successfully deleted image at path"
+      static let deleteNonExistentForTeaLeaf: String = "Attempted to delete non-existent image for tea leaf"
+      static let deletedImageForTeaLeaf: String = "Successfully deleted image for tea leaf"
+      static let foundImageFiles: String = "Found image files in storage"
+      static let deletingAllImages: String = "Deleting all images"
+      static let deletedAllImages: String = "Successfully deleted all images"
+      static let cleanupStarting: String = "Starting cleanup of unused images. Active tea leaf IDs"
+      static let deletedUnusedImage: String = "Deleted unused image for tea leaf"
+      static let cleanupCompleted: String = "Cleanup completed. Deleted unused images"
+    }
   }
   
   /*

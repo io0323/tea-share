@@ -27,7 +27,7 @@ enum TeaImageStorage {
   private static func ensureDirectoryExists() throws {
     let url = directoryURL
     if !AppConstants.ImageStorage.fileManager.fileExists(atPath: url.path) {
-      logger.info("Creating image storage directory at \(url.path)")
+      logger.info("\(AppConstants.ImageStorage.LogMessages.creatingDirectory) \(url.path)")
       try AppConstants.ImageStorage.fileManager.createDirectory(
         at: url,
         withIntermediateDirectories: AppConstants.ImageStorage.createIntermediateDirectories
@@ -46,13 +46,13 @@ enum TeaImageStorage {
     guard let data = image.jpegData(
       compressionQuality: AppConstants.ImageStorage.jpegCompressionQuality
     ) else {
-      logger.error("Failed to encode image for tea leaf \(teaLeafId)")
+      logger.error("\(AppConstants.ImageStorage.LogMessages.failedToEncodeImage) \(teaLeafId)")
       throw SaveError.encodingFailed
     }
     let fileName = "\(teaLeafId.uuidString).\(AppConstants.ImageStorage.fileExtension)"
     let fileURL = directoryURL.appendingPathComponent(fileName)
     try data.write(to: fileURL, options: AppConstants.ImageStorage.writeOptions)
-    logger.info("Successfully saved image for tea leaf \(teaLeafId) at \(fileURL.path)")
+    logger.info("\(AppConstants.ImageStorage.LogMessages.savedImage) \(teaLeafId) at \(fileURL.path)")
     return fileURL.path
   }
 
@@ -64,15 +64,15 @@ enum TeaImageStorage {
     
     let fileManager = AppConstants.ImageStorage.fileManager
     guard fileManager.fileExists(atPath: path) else {
-      logger.warning("Image file not found at path: \(path)")
+      logger.warning("\(AppConstants.ImageStorage.LogMessages.fileNotFoundAtPath): \(path)")
       return nil
     }
     
     let image = UIImage(contentsOfFile: path)
     if image != nil {
-      logger.debug("Successfully loaded image from path: \(path)")
+      logger.debug("\(AppConstants.ImageStorage.LogMessages.loadedImageFromPath): \(path)")
     } else {
-      logger.error("Failed to create UIImage from path: \(path)")
+      logger.error("\(AppConstants.ImageStorage.LogMessages.failedToCreateImage): \(path)")
     }
     return image
   }
@@ -85,12 +85,12 @@ enum TeaImageStorage {
     
     let fileManager = AppConstants.ImageStorage.fileManager
     guard fileManager.fileExists(atPath: path) else {
-      logger.warning("Attempted to delete non-existent image at path: \(path)")
+      logger.warning("\(AppConstants.ImageStorage.LogMessages.deleteNonExistentAtPath): \(path)")
       throw DeleteError.fileNotFound
     }
     
     try fileManager.removeItem(atPath: path)
-    logger.info("Successfully deleted image at path: \(path)")
+    logger.info("\(AppConstants.ImageStorage.LogMessages.deletedImageAtPath): \(path)")
   }
 
   /*
@@ -101,12 +101,12 @@ enum TeaImageStorage {
     let fileURL = directoryURL.appendingPathComponent(fileName)
     
     guard AppConstants.ImageStorage.fileManager.fileExists(atPath: fileURL.path) else {
-      logger.warning("Attempted to delete non-existent image for tea leaf \(teaLeafId)")
+      logger.warning("\(AppConstants.ImageStorage.LogMessages.deleteNonExistentForTeaLeaf) \(teaLeafId)")
       throw DeleteError.fileNotFound
     }
     
     try AppConstants.ImageStorage.fileManager.removeItem(at: fileURL)
-    logger.info("Successfully deleted image for tea leaf \(teaLeafId)")
+    logger.info("\(AppConstants.ImageStorage.LogMessages.deletedImageForTeaLeaf) \(teaLeafId)")
   }
 
   /*
@@ -125,7 +125,7 @@ enum TeaImageStorage {
       .filter { $0.pathExtension == AppConstants.ImageStorage.fileExtension }
       .map { $0.path }
     
-    logger.debug("Found \(paths.count) image files in storage")
+    logger.debug("\(AppConstants.ImageStorage.LogMessages.foundImageFiles) \(paths.count)")
     return paths
   }
 
@@ -141,11 +141,11 @@ enum TeaImageStorage {
       includingPropertiesForKeys: AppConstants.ImageStorage.includingPropertiesForKeys
     )
     
-    logger.info("Deleting all images (\(contents.count) files)")
+    logger.info("\(AppConstants.ImageStorage.LogMessages.deletingAllImages) \(contents.count)")
     for fileURL in contents {
       try fileManager.removeItem(at: fileURL)
     }
-    logger.info("Successfully deleted all images")
+    logger.info(AppConstants.ImageStorage.LogMessages.deletedAllImages)
   }
 
   /*
@@ -160,7 +160,7 @@ enum TeaImageStorage {
       includingPropertiesForKeys: AppConstants.ImageStorage.includingPropertiesForKeys
     )
     
-    logger.info("Starting cleanup of unused images. Active tea leaf IDs: \(activeTeaLeafIds.count)")
+    logger.info("\(AppConstants.ImageStorage.LogMessages.cleanupStarting): \(activeTeaLeafIds.count)")
     var deletedCount = 0
     
     for fileURL in contents {
@@ -172,11 +172,11 @@ enum TeaImageStorage {
       if !activeTeaLeafIds.contains(teaLeafId) {
         try fileManager.removeItem(at: fileURL)
         deletedCount += 1
-        logger.debug("Deleted unused image for tea leaf \(teaLeafId)")
+        logger.debug("\(AppConstants.ImageStorage.LogMessages.deletedUnusedImage) \(teaLeafId)")
       }
     }
     
-    logger.info("Cleanup completed. Deleted \(deletedCount) unused images")
+    logger.info("\(AppConstants.ImageStorage.LogMessages.cleanupCompleted) \(deletedCount)")
   }
 
   /*
