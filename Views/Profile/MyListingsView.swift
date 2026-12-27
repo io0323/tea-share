@@ -26,7 +26,7 @@ struct MyListingsView: View {
       modelContext: modelContext,
       storedUserId: currentUserId
     ) else {
-      Self.logger.warning("Current user not found, returning empty listings")
+      Self.logger.warning("\(AppConstants.LogMessages.Warnings.currentUserNotFoundEmptyListings)")
       return []
     }
     
