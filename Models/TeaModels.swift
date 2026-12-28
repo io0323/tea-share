@@ -134,7 +134,7 @@ final class TeaLeaf: Codable, Identifiable {
     category: TeaCategory,
     remainingGrams: Int,
     expiryDate: Date,
-    imagePath: String = "",
+    imagePath: String = AppConstants.Defaults.State.emptyString,
     description: String,
     latitude: Double = AppConstants.Location.defaultLatitude,
     longitude: Double = AppConstants.Location.defaultLongitude,
