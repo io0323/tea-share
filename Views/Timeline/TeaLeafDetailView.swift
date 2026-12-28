@@ -528,7 +528,7 @@ struct TeaLeafDetailView: View {
 
 #Preview {
   NavigationStack {
-    TeaLeafDetailView(teaLeaf: PreviewContainer.sampleTeaLeaves[0])
+    TeaLeafDetailView(teaLeaf: PreviewContainer.sampleTeaLeaves[AppConstants.Defaults.UI.defaultIndex])
   }
   .modelContainer(PreviewContainer.shared)
 }

@@ -144,6 +144,13 @@ struct AppConstants {
     static let maxTeaNameLength: Int = 100
     static let maxEmailLength: Int = 254
   }
+  
+  /*
+   賞味期限の閾値を定義します。
+   */
+  struct ExpiryThresholds {
+    static let expiringSoonDays: Int = 7
+  }
 
   /*
    バリデーションエラーメッセージを定義します。
@@ -211,6 +218,47 @@ struct AppConstants {
       static let blackTea: TeaCategory = .blackTea
       static let oolongTea: TeaCategory = .oolongTea
       static let herbalTea: TeaCategory = .herbalTea
+    }
+    
+    struct Users {
+      static let username1: String = "tea_lily"
+      static let location1: String = "渋谷区"
+      static let username2: String = "matcha_haru"
+      static let location2: String = "墨田区"
+      static let username3: String = "oolong_sora"
+      static let location3: String = "港区"
+    }
+    
+    struct TeaData {
+      struct Tea1 {
+        static let name: String = "八女煎茶"
+        static let brand: String = "茶寮みどり"
+        static let description: String = "旨味が濃く、食後にも合う煎茶です。"
+      }
+      struct Tea2 {
+        static let name: String = "アッサムCTC"
+        static let brand: String = "Tea Market"
+        static let description: String = "ミルクティー向けのしっかりした味わい。"
+      }
+      struct Tea3 {
+        static let name: String = "凍頂烏龍"
+        static let brand: String = "山霧茶舗"
+        static let description: String = "華やかな香りと軽い甘みの烏龍茶です。"
+      }
+      struct Tea4 {
+        static let name: String = "カモミールブレンド"
+        static let brand: String = "Leaf Garden"
+        static let description: String = "就寝前におすすめの穏やかな味わい。"
+      }
+    }
+    
+    struct LogMessages {
+      static let initializedSuccessfully: String = "PreviewContainer initialized successfully with sample data"
+      static let initializationFailed: String = "PreviewContainer initialization failed"
+      static let sampleDataAlreadyExists: String = "Sample data already exists"
+      static let insertingSampleData: String = "Inserting sample data into preview container"
+      static let sampleDataInsertionCompleted: String = "Sample data insertion completed"
+      static let failedToFetchCount: String = "Failed to fetch tea leaf count"
     }
   }
   
@@ -405,6 +453,7 @@ struct AppConstants {
       
       struct GridItemSettings {
         static let flexibleWithGridSpacing: GridItem = GridItem(.flexible(), spacing: AppConstants.UI.Layout.Spacing.grid)
+        static let twoColumnGrid: [GridItem] = [flexibleWithGridSpacing, flexibleWithGridSpacing]
       }
       
       struct ComparisonResult {
@@ -1034,7 +1083,7 @@ struct AppConstants {
         static let isShowingResetAlert: Bool = false
         static let hasLoadedDraft: Bool = false
         static let isEditing: Bool = false
-        static let defaultCount: Int = 0
+        static let defaultIndex: Int = 0
       }
       
       struct ButtonState {

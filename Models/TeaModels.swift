@@ -102,7 +102,7 @@ extension TeaLeaf {
     if daysUntilExpiry < 0 {
       return .expired
     }
-    if daysUntilExpiry <= 7 {
+    if daysUntilExpiry <= AppConstants.ExpiryThresholds.expiringSoonDays {
       return .expiringSoon
     }
     return .fresh
