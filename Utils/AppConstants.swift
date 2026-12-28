@@ -64,6 +64,25 @@ struct AppConstants {
       static let tradeRequestsView: String = "TradeRequestsView"
       static let teaLeafCardView: String = "TeaLeafCardView"
     }
+    
+    /*
+     ログメッセージを定義します。
+     */
+    struct Messages {
+      struct CurrentUserManager {
+        static let cannotFetchCurrentUser: String = "Cannot fetch current user: empty or invalid stored user ID"
+        static let failedToFetchCurrentUser: String = "Failed to fetch current user"
+        static let fetchedCurrentUser: String = "Successfully fetched current user"
+        static let noUserWithStoredId: String = "No user found with stored ID"
+        static let failedToFetchFirstUser: String = "Failed to fetch first user"
+        static let updatedExistingUserProfile: String = "Updated existing user profile"
+        static let updatedFirstAvailableUserProfile: String = "Updated first available user profile"
+        static let createdNewUser: String = "Created new user"
+        static let bootstrappedToFirstAvailableUser: String = "Bootstrapped to first available user"
+        static let failedToSaveBootstrappedUser: String = "Failed to save bootstrapped user"
+        static let bootstrappedNewDefaultUser: String = "Bootstrapped new default user"
+      }
+    }
   }
 
   /*

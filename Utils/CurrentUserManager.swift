@@ -17,7 +17,7 @@ enum CurrentUserManager {
   ) -> User? {
     guard !storedUserId.isEmpty,
           let id = UUID(uuidString: storedUserId) else {
-      logger.debug("Cannot fetch current user: empty or invalid stored user ID")
+      logger.debug(AppConstants.Logging.Messages.CurrentUserManager.cannotFetchCurrentUser)
       return nil
     }
     
@@ -33,14 +33,14 @@ enum CurrentUserManager {
     do {
       user = try modelContext.fetch(descriptor).first
     } catch {
-      logger.error("Failed to fetch current user: \(error.localizedDescription)")
+      logger.error("\(AppConstants.Logging.Messages.CurrentUserManager.failedToFetchCurrentUser): \(error.localizedDescription)")
       user = nil
     }
     
     if let user = user {
-      logger.debug("Successfully fetched current user: \(user.username)")
+      logger.debug("\(AppConstants.Logging.Messages.CurrentUserManager.fetchedCurrentUser): \(user.username)")
     } else {
-      logger.warning("No user found with stored ID: \(storedUserId)")
+      logger.warning("\(AppConstants.Logging.Messages.CurrentUserManager.noUserWithStoredId): \(storedUserId)")
     }
     
     return user
@@ -57,7 +57,7 @@ enum CurrentUserManager {
     do {
       user = try modelContext.fetch(descriptor).first
     } catch {
-      logger.error("Failed to fetch first user: \(error.localizedDescription)")
+      logger.error("\(AppConstants.Logging.Messages.CurrentUserManager.failedToFetchFirstUser): \(error.localizedDescription)")
       user = nil
     }
     
@@ -79,7 +79,7 @@ enum CurrentUserManager {
     ) {
       existing.username = username
       existing.location = location
-      logger.debug("Updated existing user profile: \(existing.username)")
+      logger.debug("\(AppConstants.Logging.Messages.CurrentUserManager.updatedExistingUserProfile): \(existing.username)")
       return (existing, false)
     }
 
@@ -87,13 +87,13 @@ enum CurrentUserManager {
       storedUserId = existing.id.uuidString
       existing.username = username
       existing.location = location
-      logger.debug("Updated first available user profile: \(existing.username)")
+      logger.debug("\(AppConstants.Logging.Messages.CurrentUserManager.updatedFirstAvailableUserProfile): \(existing.username)")
       return (existing, false)
     }
 
     let user = User(username: username, location: location)
     storedUserId = user.id.uuidString
-    logger.info("Created new user: \(user.username)")
+    logger.info("\(AppConstants.Logging.Messages.CurrentUserManager.createdNewUser): \(user.username)")
     return (user, true)
   }
 
@@ -114,7 +114,7 @@ enum CurrentUserManager {
 
     if let existing = fetchFirstUser(modelContext: modelContext) {
       storedUserId = existing.id.uuidString
-      logger.debug("Bootstrapped to first available user: \(existing.username)")
+      logger.debug("\(AppConstants.Logging.Messages.CurrentUserManager.bootstrappedToFirstAvailableUser): \(existing.username)")
       return existing
     }
 
@@ -127,9 +127,9 @@ enum CurrentUserManager {
     do {
       try modelContext.save()
     } catch {
-      logger.error("Failed to save bootstrapped user: \(error.localizedDescription)")
+      logger.error("\(AppConstants.Logging.Messages.CurrentUserManager.failedToSaveBootstrappedUser): \(error.localizedDescription)")
     }
-    logger.info("Bootstrapped new default user: \(user.username)")
+    logger.info("\(AppConstants.Logging.Messages.CurrentUserManager.bootstrappedNewDefaultUser): \(user.username)")
     return user
   }
 }
